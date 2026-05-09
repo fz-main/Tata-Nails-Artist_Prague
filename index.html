@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tata Nails Artist | Praha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --gold-pale: #f5e6c0;
+    --dark: #0d0b0e;
+    --dark2: #13101a;
+    --dark3: #1a1525;
+    --nude: #e8d5c4;
+    --rose: #c47b8a;
+    --cream: #f0e8df;
+    --text: #d4c9be;
+    --text-dim: #7a6e68;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.18s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.6;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* INTRO LOADER */
+  #loader {
+    position: fixed;
+    inset: 0;
+    background: var(--dark);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #loader::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    animation: pulse-bg 2s ease-in-out infinite;
+  }
+  @keyframes pulse-bg { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+  .loader-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .loader-line {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    animation: line-sweep 2.4s ease forwards;
+  }
+  .loader-line:nth-child(1) { top:25%; width:60%; left:20%; animation-delay:0.2s; }
+  .loader-line:nth-child(2) { top:50%; width:80%; left:10%; animation-delay:0.5s; }
+  .loader-line:nth-child(3) { top:75%; width:50%; left:25%; animation-delay:0.8s; }
+  @keyframes line-sweep {
+    0%{opacity:0;transform:scaleX(0)} 50%{opacity:1} 100%{opacity:0;transform:scaleX(1)}
+  }
+
+  .loader-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 300;
+    color: transparent;
+    background: linear-gradient(135deg, var(--gold-pale), var(--gold), var(--rose));
+    -webkit-background-clip: text;
+    background-clip: text;
+    letter-spacing: 0.3em;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: reveal-title 1s ease 0.6s forwards;
+    position: relative;
+    z-index: 1;
+  }
+  @keyframes reveal-title {
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  .loader-sub {
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    animation: reveal-title 1s ease 1s forwards;
+    margin-top: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .loader-bar {
+    width: 200px;
+    height: 1px;
+    background: rgba(201,168,76,0.2);
+    margin-top: 3rem;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    opacity: 0;
+    animation: reveal-title 0.5s ease 1.2s forwards;
+  }
+  .loader-bar::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    height: 100%;
+    width: 0;
+    background: var(--gold);
+    animation: load-bar 1.5s ease 1.4s forwards;
+  }
+  @keyframes load-bar { to { width: 100%; } }
+
+  .loader-petals {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .petal {
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    animation: float-petal 3s ease-in-out forwards;
+  }
+  @keyframes float-petal {
+    0% { opacity:0; transform: translateY(100vh) scale(0); }
+    30% { opacity: 0.8; }
+    100% { opacity: 0; transform: translateY(-20vh) scale(1); }
+  }
+
+  #loader.hide {
+    animation: loader-exit 1s ease forwards;
+  }
+  @keyframes loader-exit {
+    0% { opacity:1; transform: scale(1); }
+    100% { opacity:0; transform: scale(1.05); pointer-events:none; }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(20px);
+    background: rgba(13,11,14,0.7);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    transition: all 0.3s;
+  }
+  nav.scrolled {
+    padding: 1rem 3rem;
+    background: rgba(13,11,14,0.95);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--gold-pale);
+    letter-spacing: 0.15em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* Language switcher */
+  .lang-switcher {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .lang-btn {
+    background: none;
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--text-dim);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    padding: 0.3rem 0.6rem;
+    cursor: none;
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+  .lang-btn.active, .lang-btn:hover {
+    background: var(--gold);
+    color: var(--dark);
+    border-color: var(--gold);
+  }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: none;
+    padding: 5px;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--gold);
+    transition: all 0.3s;
+  }
+
+  /* Mobile nav */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13,11,14,0.98);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    backdrop-filter: blur(30px);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-close {
+    position: absolute;
+    top: 2rem; right: 2rem;
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: 2rem;
+    cursor: none;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 20% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 80% 30%, rgba(196,123,138,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 80% at 50% 100%, rgba(201,168,76,0.04) 0%, transparent 50%);
+    animation: hero-glow 8s ease-in-out infinite alternate;
+  }
+  @keyframes hero-glow {
+    0% { opacity:0.6; }
+    100% { opacity:1; }
+  }
+
+  /* Floating particles */
+  .particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.15;
+    animation: float-particle linear infinite;
+  }
+  @keyframes float-particle {
+    0% { transform: translateY(100vh) rotate(0deg); opacity:0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity:0; }
+  }
+
+  /* Decorative lines */
+  .deco-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .deco-line {
+    position: absolute;
+    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.15), transparent);
+    width: 1px;
+    animation: deco-line-anim 6s ease-in-out infinite alternate;
+  }
+  .deco-line:nth-child(1) { left: 15%; height: 60%; top: 20%; animation-delay: 0s; }
+  .deco-line:nth-child(2) { left: 85%; height: 40%; top: 30%; animation-delay: 2s; }
+  .deco-line:nth-child(3) { left: 50%; height: 30%; top: 5%; animation-delay: 1s; }
+  @keyframes deco-line-anim { 0%{opacity:0.3} 100%{opacity:1} }
+
+  .hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 8rem 2rem 4rem;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.6em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fade-up 0.8s ease 3.2s forwards;
+  }
+  @keyframes fade-up {
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    color: var(--cream);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fade-up 1s ease 3.4s forwards;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: transparent;
+    background: linear-gradient(135deg, var(--gold), var(--rose), var(--gold-light));
+    -webkit-background-clip: text;
+    background-clip: text;
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fade-up 0.8s ease 3.7s forwards;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fade-up 0.8s ease 4s forwards;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.4s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(201,168,76,0.3); }
+
+  .btn-ghost {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    transition: all 0.4s;
+  }
+  .btn-ghost:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    opacity: 0;
+    animation: fade-up 0.8s ease 4.5s forwards;
+  }
+  .hero-scroll span {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scroll-pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes scroll-pulse {
+    0%,100% { opacity:0.3; transform: scaleY(0.8); }
+    50% { opacity:1; transform: scaleY(1); }
+  }
+
+  /* SECTION STYLES */
+  section { padding: 8rem 0; position: relative; }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .section-label::before {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ABOUT / INTRO */
+  #about {
+    background: var(--dark2);
+    overflow: hidden;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    aspect-ratio: 3/4;
+  }
+  .about-frame {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(196,123,138,0.08));
+    border: 1px solid rgba(201,168,76,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    color: rgba(201,168,76,0.05);
+    font-style: italic;
+    overflow: hidden;
+  }
+  .about-frame::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(201,168,76,0.05), transparent, rgba(196,123,138,0.03), transparent);
+    animation: rotate-gradient 20s linear infinite;
+  }
+  @keyframes rotate-gradient { to { transform: rotate(360deg); } }
+
+  .about-accent {
+    position: absolute;
+    top: -2rem; right: -2rem;
+    width: 120px; height: 120px;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 50%;
+    animation: spin-slow 20s linear infinite;
+  }
+  .about-accent::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+  .about-nail-icon {
+    font-size: 5rem;
+    filter: drop-shadow(0 0 30px rgba(201,168,76,0.3));
+    animation: float-icon 4s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+  }
+  @keyframes float-icon {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .about-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .stat {
+    flex: 1;
+  }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    counter-reset: none;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 0.3rem;
+  }
+
+  /* ADVANTAGES */
+  #advantages {
+    background: var(--dark);
+    position: relative;
+  }
+  #advantages::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.3;
+  }
+
+  .advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 5rem;
+  }
+  .adv-card {
+    padding: 3rem 2.5rem;
+    border: 1px solid rgba(201,168,76,0.08);
+    background: linear-gradient(135deg, rgba(201,168,76,0.03), rgba(196,123,138,0.02));
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
+    cursor: none;
+  }
+  .adv-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+  }
+  .adv-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .adv-card:hover::before { transform: scaleX(1); }
+  .adv-card:hover::after { opacity: 1; }
+  .adv-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(201,168,76,0.2);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 40px rgba(201,168,76,0.05);
+  }
+
+  .adv-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(201,168,76,0.3));
+  }
+  .adv-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+  .adv-text {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--text-dim);
+    letter-spacing: 0.03em;
+  }
+  .adv-number {
+    position: absolute;
+    bottom: 1.5rem; right: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* SERVICES */
+  #services {
+    background: var(--dark2);
+  }
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 5rem;
+  }
+  .services-intro {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.08);
+  }
+  .service-item {
+    background: var(--dark2);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s;
+    cursor: none;
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .service-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .service-item:hover::before { opacity: 1; }
+  .service-item:hover { background: var(--dark3); }
+
+  .service-emoji {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 15px rgba(201,168,76,0.4));
+    transition: transform 0.4s;
+  }
+  .service-item:hover .service-emoji { transform: scale(1.2) rotate(5deg); }
+
+  .service-content {}
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+  .service-desc {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.8rem;
+  }
+  .service-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* GALLERY / PORTFOLIO */
+  #gallery {
+    background: var(--dark);
+    overflow: hidden;
+  }
+  .gallery-marquee {
+    margin-top: 4rem;
+    overflow: hidden;
+    position: relative;
+  }
+  .gallery-marquee::before,
+  .gallery-marquee::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 100px;
+    z-index: 2;
+  }
+  .gallery-marquee::before { left: 0; background: linear-gradient(90deg, var(--dark), transparent); }
+  .gallery-marquee::after { right: 0; background: linear-gradient(-90deg, var(--dark), transparent); }
+
+  .gallery-track {
+    display: flex;
+    gap: 1.5rem;
+    animation: marquee-scroll 25s linear infinite;
+    width: max-content;
+  }
+  .gallery-track:hover { animation-play-state: paused; }
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .gallery-card {
+    width: 250px;
+    height: 320px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(196,123,138,0.06));
+    border: 1px solid rgba(201,168,76,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-size: 4rem;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .gallery-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .gallery-card:hover::before { opacity: 1; }
+  .gallery-card:hover { transform: scale(1.03); border-color: rgba(201,168,76,0.3); }
+  .gallery-card-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-family: 'Jost', sans-serif;
+  }
+
+  /* WHY US - horizontal scroll cards */
+  .why-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .why-card {
+    padding: 2.5rem 2rem;
+    background: linear-gradient(160deg, rgba(201,168,76,0.04), transparent);
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 2px;
+    text-align: center;
+    transition: all 0.4s;
+    cursor: none;
+  }
+  .why-card:hover {
+    transform: translateY(-6px);
+    background: linear-gradient(160deg, rgba(201,168,76,0.08), transparent);
+    border-color: rgba(201,168,76,0.2);
+  }
+  .why-card-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .why-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .why-card-text {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  /* CONTACT / MAP */
+  #contact {
+    background: var(--dark2);
+    position: relative;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact-info {}
+  .contact-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+  .contact-item:last-of-type { border-bottom: none; }
+  .contact-item-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+  .contact-item-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .contact-item-value {
+    font-size: 0.9rem;
+    color: var(--cream);
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+  }
+  .contact-item-value a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-item-value a:hover { color: var(--gold); }
+
+  .map-container {
+    border: 1px solid rgba(201,168,76,0.12);
+    overflow: hidden;
+    position: relative;
+  }
+  .map-container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--rose), var(--gold));
+    z-index: 10;
+  }
+  .map-container iframe {
+    display: block;
+    width: 100%;
+    height: 480px;
+    filter: grayscale(0.3) saturate(0.8) brightness(0.85) contrast(1.1);
+    transition: filter 0.4s;
+  }
+  .map-container:hover iframe { filter: grayscale(0) saturate(1) brightness(0.9) contrast(1.1); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 4rem 0 2rem;
+    border-top: 1px solid rgba(201,168,76,0.08);
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold-pale);
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+  }
+  .footer-logo em { color: var(--gold); font-style: italic; }
+  .footer-tagline {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 3rem;
+  }
+  .footer-bottom {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(201,168,76,0.05);
+  }
+  .footer-ornament {
+    font-size: 1.5rem;
+    color: rgba(201,168,76,0.3);
+    margin-bottom: 2rem;
+  }
+
+  /* DIVIDER */
+  .gold-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 2rem 0;
+  }
+
+  /* Noise texture overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 10001;
+    opacity: 0.4;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .advantages-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-cards { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { aspect-ratio: 16/9; max-height: 300px; }
+    nav { padding: 1.2rem 2rem; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .container { padding: 0 1.5rem; }
+    section { padding: 5rem 0; }
+    .advantages-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .why-cards { grid-template-columns: repeat(2, 1fr); }
+    .about-stats { flex-wrap: wrap; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+    .hero-content { padding: 7rem 1.5rem 4rem; }
+  }
+  @media (max-width: 480px) {
+    .why-cards { grid-template-columns: 1fr; }
+    .nav-logo { font-size: 1.2rem; }
+    .lang-switcher { gap: 0.3rem; }
+    .lang-btn { padding: 0.2rem 0.4rem; font-size: 0.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-lines">
+    <div class="loader-line"></div>
+    <div class="loader-line"></div>
+    <div class="loader-line"></div>
+  </div>
+  <div class="loader-petals" id="loader-petals"></div>
+  <div class="loader-title">Tata Nails</div>
+  <div class="loader-sub">Nail Artist · Praha</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Tata <span>Nails</span></a>
+  <ul class="nav-links">
+    <li><a href="#about" class="nav-link" data-key="nav_about">O nás</a></li>
+    <li><a href="#advantages" class="nav-link" data-key="nav_adv">Výhody</a></li>
+    <li><a href="#services" class="nav-link" data-key="nav_services">Služby</a></li>
+    <li><a href="#gallery" class="nav-link" data-key="nav_gallery">Galerie</a></li>
+    <li><a href="#contact" class="nav-link" data-key="nav_contact">Kontakt</a></li>
+  </ul>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('cs')">CS</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+  </div>
+  <button class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-close" id="mobile-close">✕</button>
+  <a href="#about" class="mobile-link" data-key="nav_about">O nás</a>
+  <a href="#advantages" class="mobile-link" data-key="nav_adv">Výhody</a>
+  <a href="#services" class="mobile-link" data-key="nav_services">Služby</a>
+  <a href="#gallery" class="mobile-link" data-key="nav_gallery">Galerie</a>
+  <a href="#contact" class="mobile-link" data-key="nav_contact">Kontakt</a>
+  <div class="lang-switcher" style="margin-top:1rem">
+    <button class="lang-btn active" onclick="setLang('cs')">CS</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="particles" id="particles"></div>
+  <div class="deco-lines">
+    <div class="deco-line"></div>
+    <div class="deco-line"></div>
+    <div class="deco-line"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-key="hero_eyebrow">Nail Artist · Praha · Profesionální péče</p>
+    <h1 class="hero-title">
+      Tata<br>
+      <em data-key="hero_title_em">Nails Artist</em>
+    </h1>
+    <p class="hero-desc" data-key="hero_desc">Profesionální nehtová péče v srdci Prahy. Ruská manikúra, nail art a prémiové ošetření pro dokonalé nehty.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary" data-key="hero_btn1">Rezervovat</a>
+      <a href="#services" class="btn-ghost" data-key="hero_btn2">Služby</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span data-key="scroll_lbl">Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-frame">
+          <div class="about-nail-icon">💅</div>
+        </div>
+        <div class="about-accent"></div>
+      </div>
+      <div>
+        <p class="section-label reveal" data-key="about_label">O nás</p>
+        <h2 class="section-title reveal reveal-delay-1">
+          <span data-key="about_title1">Umění</span><br>
+          <em data-key="about_title2">dokonalých nehtů</em>
+        </h2>
+        <div class="gold-divider reveal reveal-delay-2"></div>
+        <p style="font-size:0.9rem;line-height:1.9;color:var(--text-dim);letter-spacing:0.04em;margin-bottom:1.5rem;" class="reveal reveal-delay-2" data-key="about_p1">
+          Tata Nails Artist je prémiový nehtový salon v Praze, kde se setkává umění s péčí. Specializujeme se na ruskou manikúru, nail art a moderní techniky pro zdravé a krásné nehty.
+        </p>
+        <p style="font-size:0.9rem;line-height:1.9;color:var(--text-dim);letter-spacing:0.04em;" class="reveal reveal-delay-3" data-key="about_p2">
+          Každý zákazník je pro nás individualita. Nabízíme personalizovaný přístup a používáme výhradně prémiové materiály pro dlouhotrvající výsledky.
+        </p>
+        <div class="about-stats reveal reveal-delay-4">
+          <div class="stat">
+            <div class="stat-number" data-target="500">0+</div>
+            <div class="stat-label" data-key="stat1">Spokojených klientek</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">5★</div>
+            <div class="stat-label" data-key="stat2">Hodnocení na Google</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">100%</div>
+            <div class="stat-label" data-key="stat3">Prémiové materiály</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <div class="container">
+    <div style="text-align:center;max-width:700px;margin:0 auto 1rem;">
+      <p class="section-label reveal" style="justify-content:center" data-key="adv_label">Proč si vybrat nás</p>
+      <h2 class="section-title reveal reveal-delay-1" data-key="adv_title">Naše <em>výhody</em></h2>
+    </div>
+    <div class="advantages-grid">
+
+      <div class="adv-card reveal reveal-delay-1">
+        <span class="adv-icon">🌹</span>
+        <h3 class="adv-title" data-key="adv1_title">Ruská manikúra</h3>
+        <p class="adv-text" data-key="adv1_text">Specializujeme se na techniku ruské manikúry — precizní péče o nehtovou kůžičku pro dokonalý a dlouhotrvající výsledek.</p>
+        <div class="adv-number">01</div>
+      </div>
+
+      <div class="adv-card reveal reveal-delay-2">
+        <span class="adv-icon">✨</span>
+        <h3 class="adv-title" data-key="adv2_title">Prémiové materiály</h3>
+        <p class="adv-text" data-key="adv2_text">Pracujeme výhradně s certifikovanými materiály nejvyšší kvality, které jsou bezpečné a dlouhotrvající.</p>
+        <div class="adv-number">02</div>
+      </div>
+
+      <div class="adv-card reveal reveal-delay-3">
+        <span class="adv-icon">🔬</span>
+        <h3 class="adv-title" data-key="adv3_title">Hygiena & bezpečnost</h3>
+        <p class="adv-text" data-key="adv3_text">Dodržujeme přísné hygienické standardy. Jednorázové pilníky, sterilizace nástrojů a čisté prostředí jsou pro nás samozřejmostí.</p>
+        <div class="adv-number">03</div>
+      </div>
+
+      <div class="adv-card reveal reveal-delay-1">
+        <span class="adv-icon">🎨</span>
+        <h3 class="adv-title" data-key="adv4_title">Kreativní nail art</h3>
+        <p class="adv-text" data-key="adv4_text">Od jemných minimalistických designů po odvážné umělecké kreace — realizujeme vaše nejodvážnější nápady.</p>
+        <div class="adv-number">04</div>
+      </div>
+
+      <div class="adv-card reveal reveal-delay-2">
+        <span class="adv-icon">💎</span>
+        <h3 class="adv-title" data-key="adv5_title">Individuální přístup</h3>
+        <p class="adv-text" data-key="adv5_text">Každá klientka dostává plnou pozornost a personalizované doporučení pro péči o nehty doma.</p>
+        <div class="adv-number">05</div>
+      </div>
+
+      <div class="adv-card reveal reveal-delay-3">
+        <span class="adv-icon">📍</span>
+        <h3 class="adv-title" data-key="adv6_title">Snadná dostupnost</h3>
+        <p class="adv-text" data-key="adv6_text">Nacházíme se v Praze s dobrou dostupností MHD. Flexibilní pracovní doba pro vaše pohodlí.</p>
+        <div class="adv-number">06</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <p class="section-label reveal" data-key="serv_label">Ceník & služby</p>
+        <h2 class="section-title reveal reveal-delay-1">Naše <em>služby</em></h2>
+      </div>
+      <p class="services-intro reveal reveal-delay-2" data-key="serv_intro">
+        Nabízíme komplexní péči o vaše nehty od základní manikúry až po luxusní nail art. Každá služba je prováděna s maximální precizností a péčí.
+      </p>
+    </div>
+
+    <div class="services-grid reveal">
+      <div class="service-item">
+        <span class="service-emoji">💅</span>
+        <div class="service-content">
+          <div class="service-name" data-key="s1_name">Ruská manikúra</div>
+          <div class="service-desc" data-key="s1_desc">Precizní péče o nehtovou kůžičku elektrickou frézou, tvarování a leštění nehtů.</div>
+          <div class="service-price">od 600 Kč</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="service-emoji">🌸</span>
+        <div class="service-content">
+          <div class="service-name" data-key="s2_name">Gel lak</div>
+          <div class="service-desc" data-key="s2_desc">Dlouhotrvající gel lak v libovolném odstínu s lesklým nebo matným finišem.</div>
+          <div class="service-price">od 800 Kč</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="service-emoji">💎</span>
+        <div class="service-content">
+          <div class="service-name" data-key="s3_name">Prodlužování nehtů</div>
+          <div class="service-desc" data-key="s3_desc">Prodloužení gelové nebo akrylové — přirozený vzhled, pevnost, vaše délka.</div>
+          <div class="service-price">od 1 200 Kč</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="service-emoji">🎨</span>
+        <div class="service-content">
+          <div class="service-name" data-key="s4_name">Nail Art Design</div>
+          <div class="service-desc" data-key="s4_desc">Kreativní vzory, malby, kamínky a chrome efekty — unikátní design pro každou příležitost.</div>
+          <div class="service-price">od 200 Kč</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="service-emoji">🦋</span>
+        <div class="service-content">
+          <div class="service-name" data-key="s5_name">Pedikúra</div>
+          <div class="service-desc" data-key="s5_desc">Komplexní péče o nohy a nehty na nohou s gel lakem nebo přírodním leštěním.</div>
+          <div class="service-price">od 900 Kč</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="service-emoji">🌟</span>
+        <div class="service-content">
+          <div class="service-name" data-key="s6_name">Oprava & korekce</div>
+          <div class="service-desc" data-key="s6_desc">Odstraňování gel laku, akrylu, oprava prasklých nehtů a mezikontrolní korekce.</div>
+          <div class="service-price">od 150 Kč</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div style="text-align:center">
+      <p class="section-label reveal" style="justify-content:center" data-key="gal_label">Inspirace</p>
+      <h2 class="section-title reveal reveal-delay-1">Nail <em>Art</em></h2>
+      <p style="font-size:0.85rem;color:var(--text-dim);letter-spacing:0.05em;margin-top:1rem;" class="reveal reveal-delay-2" data-key="gal_sub">Přejeďte myší pro zastavení</p>
+    </div>
+  </div>
+  <div class="gallery-marquee" style="margin-top:3rem">
+    <div class="gallery-track" id="gallery-track"></div>
+  </div>
+</section>
+
+<!-- WHY US extra -->
+<section style="background:var(--dark2);padding:6rem 0;">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto 1rem;">
+      <p class="section-label reveal" style="justify-content:center" data-key="why_label">Proč právě my</p>
+      <h2 class="section-title reveal reveal-delay-1">Praha <em>volí</em> Tata</h2>
+    </div>
+    <div class="why-cards">
+      <div class="why-card reveal reveal-delay-1">
+        <span class="why-card-icon">⏰</span>
+        <div class="why-card-title" data-key="why1_t">Flexibilní časy</div>
+        <div class="why-card-text" data-key="why1_d">Pracujeme po–ne, přizpůsobíme se vašemu rozvrhu.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <span class="why-card-icon">🌍</span>
+        <div class="why-card-title" data-key="why2_t">Multijazyčný salon</div>
+        <div class="why-card-text" data-key="why2_d">Komunikujeme česky, anglicky, německy i rusky.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <span class="why-card-icon">🏆</span>
+        <div class="why-card-title" data-key="why3_t">Zkušenosti & vzdělání</div>
+        <div class="why-card-text" data-key="why3_d">Certifikovaná nail artistka s mezinárodním vzděláním.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-4">
+        <span class="why-card-icon">💝</span>
+        <div class="why-card-title" data-key="why4_t">Zákaznická péče</div>
+        <div class="why-card-text" data-key="why4_d">Garance kvality — vrátíme vás do salonu do 7 dní zdarma.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + MAP -->
+<section id="contact">
+  <div class="container">
+    <div style="margin-bottom:5rem;">
+      <p class="section-label reveal" data-key="con_label">Rezervace & kontakt</p>
+      <h2 class="section-title reveal reveal-delay-1">Navštivte <em>nás</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <span class="contact-item-icon">📍</span>
+          <div>
+            <div class="contact-item-label" data-key="con_addr_lbl">Adresa</div>
+            <div class="contact-item-value">Praha, Česká republika<br>50°6'12.9"N 14°26'47.8"E</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">📞</span>
+          <div>
+            <div class="contact-item-label" data-key="con_phone_lbl">Telefon / WhatsApp</div>
+            <div class="contact-item-value"><a href="tel:+420000000000">+420 — — — — — —</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">🕐</span>
+          <div>
+            <div class="contact-item-label" data-key="con_hours_lbl">Pracovní doba</div>
+            <div class="contact-item-value" data-key="con_hours_val">Po–Pá: 9:00 – 19:00<br>So: 9:00 – 17:00<br>Ne: dle dohody</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">📱</span>
+          <div>
+            <div class="contact-item-label" data-key="con_social_lbl">Sociální sítě</div>
+            <div class="contact-item-value" data-key="con_social_val">Rezervace přes Google Maps<br>nebo telefon</div>
+          </div>
+        </div>
+        <a href="https://www.google.com/maps/place/Tata+Nails+Artist/@50.1035788,14.4466168,17z" target="_blank" class="btn-primary" style="display:inline-block;margin-top:1.5rem;" data-key="con_map_btn">Otevřít v Google Maps</a>
+      </div>
+      <div class="map-container reveal reveal-delay-2">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2559.1!2d14.4466168!3d50.1035788!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470b958ea6fd0dd7%3A0xfbe2213d3abfd874!2sTata%20Nails%20Artist!5e0!3m2!1scs!2scz!4v1000000000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Tata Nails Artist mapa">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">Tata <em>Nails</em></div>
+    <div class="footer-tagline" data-key="footer_tag">Nail Artist · Praha · Premium Nail Care</div>
+    <div class="footer-ornament">✦ ◈ ✦</div>
+    <div class="footer-bottom">
+      <span data-key="footer_copy">© 2025 Tata Nails Artist Praha. Všechna práva vyhrazena.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== TRANSLATIONS =====
+const translations = {
+  cs: {
+    nav_about:'O nás', nav_adv:'Výhody', nav_services:'Služby', nav_gallery:'Galerie', nav_contact:'Kontakt',
+    hero_eyebrow:'Nail Artist · Praha · Profesionální péče',
+    hero_title_em:'Nails Artist',
+    hero_desc:'Profesionální nehtová péče v srdci Prahy. Ruská manikúra, nail art a prémiové ošetření pro dokonalé nehty.',
+    hero_btn1:'Rezervovat', hero_btn2:'Služby',
+    scroll_lbl:'Scroll',
+    about_label:'O nás',
+    about_title1:'Umění', about_title2:'dokonalých nehtů',
+    about_p1:'Tata Nails Artist je prémiový nehtový salon v Praze, kde se setkává umění s péčí. Specializujeme se na ruskou manikúru, nail art a moderní techniky pro zdravé a krásné nehty.',
+    about_p2:'Každý zákazník je pro nás individualita. Nabízíme personalizovaný přístup a používáme výhradně prémiové materiály pro dlouhotrvající výsledky.',
+    stat1:'Spokojených klientek', stat2:'Hodnocení na Google', stat3:'Prémiové materiály',
+    adv_label:'Proč si vybrat nás', adv_title:'Naše výhody',
+    adv1_title:'Ruská manikúra', adv1_text:'Specializujeme se na techniku ruské manikúry — precizní péče o nehtovou kůžičku pro dokonalý a dlouhotrvající výsledek.',
+    adv2_title:'Prémiové materiály', adv2_text:'Pracujeme výhradně s certifikovanými materiály nejvyšší kvality, které jsou bezpečné a dlouhotrvající.',
+    adv3_title:'Hygiena & bezpečnost', adv3_text:'Dodržujeme přísné hygienické standardy. Jednorázové pilníky, sterilizace nástrojů a čisté prostředí jsou pro nás samozřejmostí.',
+    adv4_title:'Kreativní nail art', adv4_text:'Od jemných minimalistických designů po odvážné umělecké kreace — realizujeme vaše nejodvážnější nápady.',
+    adv5_title:'Individuální přístup', adv5_text:'Každá klientka dostává plnou pozornost a personalizované doporučení pro péči o nehty doma.',
+    adv6_title:'Snadná dostupnost', adv6_text:'Nacházíme se v Praze s dobrou dostupností MHD. Flexibilní pracovní doba pro vaše pohodlí.',
+    serv_label:'Ceník & služby', serv_intro:'Nabízíme komplexní péči o vaše nehty od základní manikúry až po luxusní nail art. Každá služba je prováděna s maximální precizností a péčí.',
+    s1_name:'Ruská manikúra', s1_desc:'Precizní péče o nehtovou kůžičku elektrickou frézou, tvarování a leštění nehtů.',
+    s2_name:'Gel lak', s2_desc:'Dlouhotrvající gel lak v libovolném odstínu s lesklým nebo matným finišem.',
+    s3_name:'Prodlužování nehtů', s3_desc:'Prodloužení gelové nebo akrylové — přirozený vzhled, pevnost, vaše délka.',
+    s4_name:'Nail Art Design', s4_desc:'Kreativní vzory, malby, kamínky a chrome efekty — unikátní design pro každou příležitost.',
+    s5_name:'Pedikúra', s5_desc:'Komplexní péče o nohy a nehty na nohou s gel lakem nebo přírodním leštěním.',
+    s6_name:'Oprava & korekce', s6_desc:'Odstraňování gel laku, akrylu, oprava prasklých nehtů a mezikontrolní korekce.',
+    gal_label:'Inspirace', gal_sub:'Přejeďte myší pro zastavení',
+    why_label:'Proč právě my',
+    why1_t:'Flexibilní časy', why1_d:'Pracujeme po–ne, přizpůsobíme se vašemu rozvrhu.',
+    why2_t:'Multijazyčný salon', why2_d:'Komunikujeme česky, anglicky, německy i rusky.',
+    why3_t:'Zkušenosti & vzdělání', why3_d:'Certifikovaná nail artistka s mezinárodním vzděláním.',
+    why4_t:'Zákaznická péče', why4_d:'Garance kvality — vrátíme vás do salonu do 7 dní zdarma.',
+    con_label:'Rezervace & kontakt',
+    con_addr_lbl:'Adresa', con_phone_lbl:'Telefon / WhatsApp',
+    con_hours_lbl:'Pracovní doba', con_hours_val:'Po–Pá: 9:00 – 19:00<br>So: 9:00 – 17:00<br>Ne: dle dohody',
+    con_social_lbl:'Sociální sítě', con_social_val:'Rezervace přes Google Maps<br>nebo telefon',
+    con_map_btn:'Otevřít v Google Maps',
+    footer_tag:'Nail Artist · Praha · Premium Nail Care',
+    footer_copy:'© 2025 Tata Nails Artist Praha. Všechna práva vyhrazena.'
+  },
+  en: {
+    nav_about:'About', nav_adv:'Benefits', nav_services:'Services', nav_gallery:'Gallery', nav_contact:'Contact',
+    hero_eyebrow:'Nail Artist · Prague · Professional Care',
+    hero_title_em:'Nails Artist',
+    hero_desc:'Professional nail care in the heart of Prague. Russian manicure, nail art and premium treatments for perfect nails.',
+    hero_btn1:'Book Now', hero_btn2:'Services',
+    scroll_lbl:'Scroll',
+    about_label:'About us',
+    about_title1:'The Art', about_title2:'of perfect nails',
+    about_p1:'Tata Nails Artist is a premium nail salon in Prague where art meets care. We specialize in Russian manicure, nail art, and modern techniques for healthy and beautiful nails.',
+    about_p2:'Every client is unique to us. We offer a personalized approach and use exclusively premium materials for long-lasting results.',
+    stat1:'Happy clients', stat2:'Google rating', stat3:'Premium materials',
+    adv_label:'Why choose us', adv_title:'Our advantages',
+    adv1_title:'Russian Manicure', adv1_text:'We specialize in the Russian manicure technique — precise cuticle care using an e-file for a perfect and long-lasting result.',
+    adv2_title:'Premium Materials', adv2_text:'We work exclusively with certified top-quality materials that are safe and long-lasting.',
+    adv3_title:'Hygiene & Safety', adv3_text:'We maintain strict hygiene standards. Single-use files, instrument sterilization, and a clean environment are our standard.',
+    adv4_title:'Creative Nail Art', adv4_text:'From delicate minimalist designs to bold artistic creations — we bring your most daring ideas to life.',
+    adv5_title:'Individual Approach', adv5_text:'Every client receives full attention and personalized recommendations for nail care at home.',
+    adv6_title:'Easy Access', adv6_text:'Located in Prague with excellent public transport connections. Flexible hours for your convenience.',
+    serv_label:'Price list & services', serv_intro:'We offer comprehensive nail care from basic manicure to luxury nail art. Every service is performed with maximum precision and care.',
+    s1_name:'Russian Manicure', s1_desc:'Precise cuticle care with an e-file, nail shaping and polishing.',
+    s2_name:'Gel Polish', s2_desc:'Long-lasting gel polish in any shade with glossy or matte finish.',
+    s3_name:'Nail Extensions', s3_desc:'Gel or acrylic extensions — natural look, strength, your preferred length.',
+    s4_name:'Nail Art Design', s4_desc:'Creative patterns, paintings, crystals and chrome effects — unique design for any occasion.',
+    s5_name:'Pedicure', s5_desc:'Complete foot and toenail care with gel polish or natural buffing.',
+    s6_name:'Repair & Correction', s6_desc:'Gel polish removal, acrylic removal, broken nail repair and mid-term correction.',
+    gal_label:'Inspiration', gal_sub:'Hover to pause',
+    why_label:'Why us',
+    why1_t:'Flexible Hours', why1_d:'Mon–Sun, we adapt to your schedule.',
+    why2_t:'Multilingual Salon', why2_d:'We speak Czech, English, German and Russian.',
+    why3_t:'Experience & Education', why3_d:'Certified nail artist with international training.',
+    why4_t:'Customer Care', why4_d:'Quality guarantee — return within 7 days for free.',
+    con_label:'Booking & contact',
+    con_addr_lbl:'Address', con_phone_lbl:'Phone / WhatsApp',
+    con_hours_lbl:'Opening hours', con_hours_val:'Mon–Fri: 9:00 – 19:00<br>Sat: 9:00 – 17:00<br>Sun: by appointment',
+    con_social_lbl:'Social media', con_social_val:'Book via Google Maps<br>or by phone',
+    con_map_btn:'Open in Google Maps',
+    footer_tag:'Nail Artist · Prague · Premium Nail Care',
+    footer_copy:'© 2025 Tata Nails Artist Prague. All rights reserved.'
+  },
+  de: {
+    nav_about:'Über uns', nav_adv:'Vorteile', nav_services:'Leistungen', nav_gallery:'Galerie', nav_contact:'Kontakt',
+    hero_eyebrow:'Nail Artist · Prag · Professionelle Pflege',
+    hero_title_em:'Nails Artist',
+    hero_desc:'Professionelle Nagelpflege im Herzen von Prag. Russische Maniküre, Nail Art und Premium-Behandlungen für perfekte Nägel.',
+    hero_btn1:'Reservieren', hero_btn2:'Leistungen',
+    scroll_lbl:'Scroll',
+    about_label:'Über uns',
+    about_title1:'Die Kunst', about_title2:'perfekter Nägel',
+    about_p1:'Tata Nails Artist ist ein Premium-Nagelstudio in Prag, wo Kunst auf Pflege trifft. Wir sind spezialisiert auf russische Maniküre, Nail Art und moderne Techniken für gesunde und schöne Nägel.',
+    about_p2:'Jede Kundin ist für uns eine Persönlichkeit. Wir bieten einen personalisierten Ansatz und verwenden ausschließlich Premium-Materialien für langanhaltende Ergebnisse.',
+    stat1:'Zufriedene Kundinnen', stat2:'Google-Bewertung', stat3:'Premium-Materialien',
+    adv_label:'Warum wir', adv_title:'Unsere Vorteile',
+    adv1_title:'Russische Maniküre', adv1_text:'Wir sind spezialisiert auf die russische Maniküre-Technik — präzise Nagelhautpflege mit der Fräse für ein perfektes Ergebnis.',
+    adv2_title:'Premium-Materialien', adv2_text:'Wir arbeiten ausschließlich mit zertifizierten Materialien höchster Qualität, die sicher und langlebig sind.',
+    adv3_title:'Hygiene & Sicherheit', adv3_text:'Wir halten strenge Hygienestandards ein. Einwegfeilen, Sterilisation und saubere Umgebung sind selbstverständlich.',
+    adv4_title:'Kreatives Nail Art', adv4_text:'Von zarten minimalistischen Designs bis hin zu kühnen künstlerischen Kreationen — wir setzen Ihre kühnsten Ideen um.',
+    adv5_title:'Individueller Ansatz', adv5_text:'Jede Kundin erhält volle Aufmerksamkeit und personalisierte Empfehlungen zur Nagelpflege zu Hause.',
+    adv6_title:'Gute Erreichbarkeit', adv6_text:'In Prag gelegen, gut mit öffentlichen Verkehrsmitteln erreichbar. Flexible Öffnungszeiten für Ihren Komfort.',
+    serv_label:'Preisliste & Leistungen', serv_intro:'Wir bieten umfassende Nagelpflege von der einfachen Maniküre bis zum luxuriösen Nail Art. Jede Leistung wird mit höchster Präzision ausgeführt.',
+    s1_name:'Russische Maniküre', s1_desc:'Präzise Nagelhautpflege mit der Fräse, Nagelformung und Polieren.',
+    s2_name:'Gel-Lack', s2_desc:'Langanhaltender Gel-Lack in beliebiger Farbe mit Hochglanz- oder Mattfinish.',
+    s3_name:'Nagelverlängerung', s3_desc:'Gel- oder Acrylverlängerung — natürliches Aussehen, Festigkeit, Ihre Länge.',
+    s4_name:'Nail Art Design', s4_desc:'Kreative Muster, Malereien, Strasssteine und Chrome-Effekte — einzigartiges Design für jeden Anlass.',
+    s5_name:'Pediküre', s5_desc:'Umfassende Fuß- und Zehennagelpflege mit Gel-Lack oder natürlicher Politur.',
+    s6_name:'Reparatur & Korrektur', s6_desc:'Gel-Lack-Entfernung, Acryl-Entfernung, Reparatur gebrochener Nägel und Zwischenkontrolle.',
+    gal_label:'Inspiration', gal_sub:'Hover zum Pausieren',
+    why_label:'Warum wir',
+    why1_t:'Flexible Zeiten', why1_d:'Mo–So, wir passen uns Ihrem Zeitplan an.',
+    why2_t:'Mehrsprachiges Studio', why2_d:'Wir sprechen Tschechisch, Englisch, Deutsch und Russisch.',
+    why3_t:'Erfahrung & Ausbildung', why3_d:'Zertifizierte Nail-Artistin mit internationaler Ausbildung.',
+    why4_t:'Kundenbetreuung', why4_d:'Qualitätsgarantie — kostenlose Rückkehr innerhalb von 7 Tagen.',
+    con_label:'Buchung & Kontakt',
+    con_addr_lbl:'Adresse', con_phone_lbl:'Telefon / WhatsApp',
+    con_hours_lbl:'Öffnungszeiten', con_hours_val:'Mo–Fr: 9:00 – 19:00<br>Sa: 9:00 – 17:00<br>So: nach Vereinbarung',
+    con_social_lbl:'Soziale Netzwerke', con_social_val:'Buchung über Google Maps<br>oder Telefon',
+    con_map_btn:'In Google Maps öffnen',
+    footer_tag:'Nail Artist · Prag · Premium-Nagelpflege',
+    footer_copy:'© 2025 Tata Nails Artist Prag. Alle Rechte vorbehalten.'
+  },
+  ru: {
+    nav_about:'О нас', nav_adv:'Преимущества', nav_services:'Услуги', nav_gallery:'Галерея', nav_contact:'Контакт',
+    hero_eyebrow:'Nail Artist · Прага · Профессиональный уход',
+    hero_title_em:'Nails Artist',
+    hero_desc:'Профессиональный уход за ногтями в самом сердце Праги. Русский маникюр, nail art и премиальные процедуры для идеальных ногтей.',
+    hero_btn1:'Записаться', hero_btn2:'Услуги',
+    scroll_lbl:'Листать',
+    about_label:'О нас',
+    about_title1:'Искусство', about_title2:'идеальных ногтей',
+    about_p1:'Tata Nails Artist — премиальный ногтевой салон в Праге, где искусство встречается с заботой. Мы специализируемся на аппаратном маникюре, nail art и современных техниках для здоровых и красивых ногтей.',
+    about_p2:'Каждый клиент для нас индивидуален. Мы предлагаем персонализированный подход и используем исключительно премиальные материалы для долговременного результата.',
+    stat1:'Довольных клиенток', stat2:'Рейтинг в Google', stat3:'Премиальные материалы',
+    adv_label:'Почему мы', adv_title:'Наши преимущества',
+    adv1_title:'Русский маникюр', adv1_text:'Специализируемся на технике аппаратного маникюра — точный уход за кутикулой для идеального и долговременного результата.',
+    adv2_title:'Премиальные материалы', adv2_text:'Работаем исключительно с сертифицированными материалами высочайшего качества — безопасными и долговечными.',
+    adv3_title:'Гигиена & безопасность', adv3_text:'Строгие стандарты гигиены. Одноразовые пилки, стерилизация инструментов и чистота — это само собой разумеется.',
+    adv4_title:'Креативный nail art', adv4_text:'От нежных минималистичных дизайнов до смелых художественных работ — воплощаем ваши самые смелые идеи.',
+    adv5_title:'Индивидуальный подход', adv5_text:'Каждая клиентка получает полное внимание и персональные рекомендации по домашнему уходу.',
+    adv6_title:'Удобное расположение', adv6_text:'Находимся в Праге с отличной транспортной доступностью. Гибкий график для вашего удобства.',
+    serv_label:'Прайс & услуги', serv_intro:'Предлагаем комплексный уход за ногтями от базового маникюра до роскошного nail art. Каждая процедура выполняется с максимальной тщательностью.',
+    s1_name:'Аппаратный маникюр', s1_desc:'Точная обработка кутикулы фрезой, формирование и полировка ногтей.',
+    s2_name:'Гель-лак', s2_desc:'Стойкий гель-лак любого оттенка с глянцевым или матовым финишем.',
+    s3_name:'Наращивание ногтей', s3_desc:'Гелевое или акриловое наращивание — натуральный вид, прочность, ваша длина.',
+    s4_name:'Nail Art Дизайн', s4_desc:'Креативные узоры, рисунки, стразы и хром-эффекты — уникальный дизайн на любой случай.',
+    s5_name:'Педикюр', s5_desc:'Комплексный уход за стопами и ногтями с гель-лаком или натуральной полировкой.',
+    s6_name:'Ремонт & коррекция', s6_desc:'Снятие гель-лака, акрила, ремонт сломанных ногтей и межсеансная коррекция.',
+    gal_label:'Вдохновение', gal_sub:'Наведите курсор для паузы',
+    why_label:'Почему именно мы',
+    why1_t:'Гибкий график', why1_d:'Пн–Вс, подстроимся под ваш распорядок.',
+    why2_t:'Многоязычный салон', why2_d:'Говорим по-чешски, английски, немецки и русски.',
+    why3_t:'Опыт & образование', why3_d:'Сертифицированный nail-artist с международным образованием.',
+    why4_t:'Забота о клиентах', why4_d:'Гарантия качества — вернём в салон в течение 7 дней бесплатно.',
+    con_label:'Запись & контакт',
+    con_addr_lbl:'Адрес', con_phone_lbl:'Телефон / WhatsApp',
+    con_hours_lbl:'Режим работы', con_hours_val:'Пн–Пт: 9:00 – 19:00<br>Сб: 9:00 – 17:00<br>Вс: по договорённости',
+    con_social_lbl:'Социальные сети', con_social_val:'Запись через Google Maps<br>или по телефону',
+    con_map_btn:'Открыть в Google Maps',
+    footer_tag:'Nail Artist · Прага · Премиальный уход за ногтями',
+    footer_copy:'© 2025 Tata Nails Artist Прага. Все права защищены.'
+  }
+};
+
+let currentLang = 'cs';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase() === lang);
+  });
+  const t = translations[lang];
+  document.querySelectorAll('[data-key]').forEach(el => {
+    if (t[el.dataset.key] !== undefined) {
+      el.innerHTML = t[el.dataset.key];
+    }
+  });
+  document.documentElement.lang = lang;
+}
+
+// ===== LOADER =====
+function createPetals() {
+  const container = document.getElementById('loader-petals');
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      width: ${Math.random()*6+3}px;
+      height: ${Math.random()*6+3}px;
+      animation-delay: ${Math.random()*2+0.5}s;
+      animation-duration: ${Math.random()*2+2}s;
+      background: ${Math.random()>0.5 ? '#c9a84c' : '#c47b8a'};
+    `;
+    container.appendChild(p);
+  }
+}
+createPetals();
+
+setTimeout(() => {
+  const loader = document.getElementById('loader');
+  loader.classList.add('hide');
+  setTimeout(() => loader.remove(), 1000);
+}, 3200);
+
+// ===== PARTICLES =====
+function createParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 15; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random()*4+1;
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${size}px;
+      height:${size}px;
+      animation-duration:${Math.random()*15+10}s;
+      animation-delay:${Math.random()*10}s;
+      background:${Math.random()>0.5?'#c9a84c':'#c47b8a'};
+    `;
+    container.appendChild(p);
+  }
+}
+createParticles();
+
+// ===== GALLERY =====
+const nailStyles = [
+  {e:'🌸',l:'French Deluxe'},
+  {e:'💜',l:'Ombre Violet'},
+  {e:'🤍',l:'Nude Minimalism'},
+  {e:'✨',l:'Chrome Galaxy'},
+  {e:'🌹',l:'Rose Bouquet'},
+  {e:'🦋',l:'Butterfly Art'},
+  {e:'💎',l:'Crystal Ice'},
+  {e:'🌿',l:'Nature Bloom'},
+  {e:'🖤',l:'Noir Elegance'},
+  {e:'🌙',l:'Moon Glow'},
+  {e:'🔮',l:'Magic Mirror'},
+  {e:'🌺',l:'Tropical Heat'},
+];
+
+function buildGallery() {
+  const track = document.getElementById('gallery-track');
+  const doubled = [...nailStyles, ...nailStyles];
+  doubled.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'gallery-card';
+    card.innerHTML = `<span>${s.e}</span><span class="gallery-card-label">${s.l}</span>`;
+    track.appendChild(card);
+  });
+}
+buildGallery();
+
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+function animateCursor() {
+  if (cursor) { cursor.style.left=mx+'px'; cursor.style.top=my+'px'; }
+  rx += (mx-rx)*0.12; ry += (my-ry)*0.12;
+  if (ring) { ring.style.left=rx+'px'; ring.style.top=ry+'px'; }
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    if (cursor) { cursor.style.width='20px'; cursor.style.height='20px'; }
+    if (ring) { ring.style.width='60px'; ring.style.height='60px'; ring.style.opacity='0.3'; }
+  });
+  el.addEventListener('mouseleave', () => {
+    if (cursor) { cursor.style.width='10px'; cursor.style.height='10px'; }
+    if (ring) { ring.style.width='36px'; ring.style.height='36px'; ring.style.opacity='0.6'; }
+  });
+});
+
+// ===== SCROLL NAV =====
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===== REVEAL OBSERVER =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== MOBILE MENU =====
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.add('open');
+});
+document.getElementById('mobile-close').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.remove('open');
+});
+document.querySelectorAll('.mobile-link').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.remove('open');
+  });
+});
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior:'smooth' });
+  });
+});
+</script>
+</body>
+</html>
